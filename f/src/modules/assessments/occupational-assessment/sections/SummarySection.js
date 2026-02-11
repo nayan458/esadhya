@@ -1,0 +1,207 @@
+// src/components/sections/SummarySection.jsx
+import React from 'react';
+import {
+    Grid,
+    TextField,
+    Box,
+    Typography,
+    Card,
+    CardContent,
+    Chip,
+    Divider
+} from '@mui/material';
+import {
+    Assignment,
+    MedicalServices,
+    PlaylistAddCheck,
+    Psychology,
+    FactCheck
+} from '@mui/icons-material';
+import { styled } from '@mui/material/styles';
+
+const StyledCard = styled(Card)(({ theme }) => ({
+    borderRadius: '16px',
+    background: 'linear-gradient(145deg, #ffffff 0%, #f7fafc 100%)',
+    border: '1px solid rgba(0,0,0,0.05)',
+    transition: 'all 0.3s ease-in-out',
+    position: 'relative',
+    overflow: 'hidden',
+    '&::before': {
+        content: '""',
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        background: 'linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 50%)',
+        pointerEvents: 'none',
+        opacity: 0.5,
+    },
+    '&:hover': {
+        boxShadow: '0 8px 32px rgba(0,0,0,0.12)',
+        transform: 'translateY(-2px)',
+    }
+}));
+
+const IconWrapper = styled(Box)(({ theme, bgcolor }) => ({
+    width: '56px',
+    height: '56px',
+    borderRadius: '16px',
+    background: `linear-gradient(135deg, ${bgcolor} 0%, ${bgcolor}dd 100%)`,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: theme.spacing(3),
+    position: 'relative',
+    overflow: 'hidden',
+    '&::before': {
+        content: '""',
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        background: 'linear-gradient(45deg, rgba(255,255,255,0.2) 0%, transparent 50%)',
+        pointerEvents: 'none',
+    }
+}));
+
+const StatusChip = styled(Chip)(({ theme }) => ({
+    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+    color: '#dc2626',
+    border: '1px solid rgba(239, 68, 68, 0.2)',
+    fontWeight: '500',
+    '& .MuiChip-label': {
+        fontSize: '0.75rem',
+    }
+}));
+
+const SummarySection = ({ formData, updateFormData }) => {
+    const handleChange = (field, value) => {
+        updateFormData(field, value);
+    };
+
+    const summaryCategories = [
+        {
+            field: 'summary',
+            title: 'Comprehensive Assessment Summary',
+            icon: <Assignment sx={{ fontSize: 32, color: 'white' }} />,
+            color: '#c7d2fe', // Soft lavender
+            gradient: 'linear-gradient(135deg, #c7d2fe 0%, #ddd6fe 100%)',
+            description: 'Comprehensive synthesis of assessment findings across all evaluated domains',
+            clinicalFocus: 'Clinical Summary',
+            placeholder: 'Provide a comprehensive clinical summary synthesizing the child\'s performance across all assessment domains. Include key findings, developmental patterns, strengths, areas of concern, and overall functional status. Document significant observations and their clinical implications for therapeutic planning...',
+            rows: 6
+        },
+        {
+            field: 'provisionalDiagnosis',
+            title: 'Clinical Diagnostic Impression',
+            icon: <MedicalServices sx={{ fontSize: 32, color: 'white' }} />,
+            color: '#fce7f3', // Soft pink
+            gradient: 'linear-gradient(135deg, #fce7f3 0%, #fed7d7 100%)',
+            description: 'Evidence-based diagnostic formulation derived from comprehensive assessment data',
+            clinicalFocus: 'Diagnostic Formulation',
+            placeholder: 'Based on comprehensive assessment findings, document the provisional diagnostic impression using appropriate clinical terminology. Include primary and secondary diagnostic considerations, differential diagnoses, and supporting evidence from assessment results. Reference relevant diagnostic criteria and classification systems...',
+            rows: 6
+        },
+        {
+            field: 'managementPlan',
+            title: 'Therapeutic Management Protocol',
+            icon: <PlaylistAddCheck sx={{ fontSize: 32, color: 'white' }} />,
+            color: '#d1fae5', // Soft green
+            gradient: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)',
+            description: 'Evidence-based intervention strategies and therapeutic recommendations',
+            clinicalFocus: 'Treatment Planning',
+            placeholder: 'Outline comprehensive therapeutic management protocol including specific intervention strategies, therapy goals, frequency and duration of services, home program recommendations, family education components, and interdisciplinary collaboration plans. Include measurable outcomes and follow-up schedule...',
+            rows: 8
+        }
+    ];
+
+    return (
+        <Box sx={{
+            background: 'linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%)',
+            p: 4,
+            borderRadius: 3,
+            minHeight: '100vh'
+        }}>
+
+            <Grid container spacing={4}>
+                {summaryCategories.map((category) => (
+                    <Grid size={{ xs: 12 }} key={category.field}>
+                        <StyledCard>
+                            <CardContent sx={{ p: 4 }}>
+                                <Box display="flex" alignItems="center" mb={3}>
+                                    <IconWrapper bgcolor={category.color} sx={{ background: category.gradient }}>
+                                        {category.icon}
+                                    </IconWrapper>
+                                    <Box flex={1}>
+                                        <Typography variant="h5" fontWeight="600" color="#2d3748" sx={{ mb: 1 }}>
+                                            {category.title}
+                                        </Typography>
+                                        <Box display="flex" alignItems="center" gap={2}>
+                                            <Chip
+                                                label={category.clinicalFocus}
+                                                size="small"
+                                                variant="outlined"
+                                                sx={{
+                                                    borderColor: '#a0aec0',
+                                                    color: '#4a5568',
+                                                    fontWeight: '500',
+                                                }}
+                                            />
+                                            <StatusChip
+                                                label="Clinical Documentation Required"
+                                                size="small"
+                                            />
+                                        </Box>
+                                    </Box>
+                                </Box>
+
+                                <Typography variant="body2" color="#4a5568" sx={{ mb: 3, opacity: 0.8, lineHeight: 1.6 }}>
+                                    {category.description}
+                                </Typography>
+
+                                <TextField
+                                    fullWidth
+                                    label={`${category.title} Documentation`}
+                                    multiline
+                                    rows={category.rows}
+                                    value={formData[category.field] || ''}
+                                    onChange={(e) => handleChange(category.field, e.target.value)}
+                                    placeholder={category.placeholder}
+                                    required
+                                    sx={{
+                                        '& .MuiOutlinedInput-root': {
+                                            borderRadius: '12px',
+                                            backgroundColor: 'rgba(255,255,255,0.8)',
+                                        },
+                                        '& .MuiInputLabel-root': {
+                                            fontWeight: '500',
+                                            color: '#4a5568'
+                                        }
+                                    }}
+                                />
+                            </CardContent>
+                        </StyledCard>
+                    </Grid>
+                ))}
+            </Grid>
+
+            <Box sx={{ mt: 4, p: 3, backgroundColor: 'rgba(255,255,255,0.6)', borderRadius: 3 }}>
+                <Box display="flex" alignItems="center" justifyContent="center" gap={2} mb={2}>
+                    <FactCheck sx={{ fontSize: 28, color: '#4a5568' }} />
+                    <Typography variant="h6" fontWeight="600" color="#2d3748">
+                        Clinical Documentation Standards
+                    </Typography>
+                </Box>
+                <Typography variant="body2" color="#4a5568" sx={{ textAlign: 'center', lineHeight: 1.6 }}>
+                    Ensure all clinical documentation adheres to professional standards and evidence-based practice guidelines.
+                    Include objective findings, clinical reasoning, and measurable outcomes. Maintain confidentiality and follow
+                    institutional protocols for assessment documentation and therapeutic planning.
+                </Typography>
+            </Box>
+        </Box>
+    );
+};
+
+export default SummarySection;

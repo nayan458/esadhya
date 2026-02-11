@@ -1,0 +1,16 @@
+package com.cdac.esaadhya.extra.model;
+
+public enum Role {
+	
+	CENTRAL_ADMIN,
+	SCHOOL_PARENT,
+	INSTRUCTOR,
+	PARENT,
+	CHILD,
+	CLINICA_ASSISTANT,
+	PSYCOLOGIST,
+	SPECIAL_EDUCATOR,
+	MEDICAL_OFFICER,
+	SUB_ADMIN,
+	SUPERVISOR
+}

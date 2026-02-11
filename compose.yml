@@ -1,0 +1,81 @@
+services:
+  frontend:
+    container_name: esaadhya-frontend
+    image: nayanmoni458/esaadhya:frontend
+    networks:
+      - frontend-network
+      - backend-network
+
+  backend:
+    container_name: esaadhya-backend
+    # image: nayanmoni458/esaadhya:backend
+    build:
+      context: ./b
+      dockerfile: Dockerfile
+    depends_on:
+      - mongodb-primary
+    networks:
+      - frontend-network
+      - backend-network
+
+
+  mongodb-primary:
+    container_name: mongodb-primary
+    image: nayanmoni458/stoneinscription:mongodb
+    env_file:
+      - ./env/mongodb/mongodb-primary.env
+    volumes:
+      - mongodb_master_data:/bitnami/mongodb
+    ports:
+      - "27017:27017"
+    networks:
+      - backend-network
+
+  mongodb-secondary:
+    container_name: mongodb-secondary
+    image: nayanmoni458/stoneinscription:mongodb
+    depends_on:
+      - mongodb-primary
+    env_file:
+      - ./env/mongodb/mongodb-secondary.env
+    networks:
+      - backend-network
+
+  mongodb-arbiter:
+    container_name: mongodb-arbiter
+    image: nayanmoni458/stoneinscription:mongodb
+    depends_on:
+      - mongodb-primary
+    env_file:
+      - ./env/mongodb/mongodb-arbiter.env
+    networks:
+      - backend-network
+  
+  nginx:
+    container_name: esaadhya-nginx
+    image: nginx:latest
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/main.conf:/etc/nginx/nginx.conf
+      - ./nginx/server.conf:/etc/nginx/conf.d/default.conf
+      # - ./nginx/certs:/etc/nginx/certs
+      - ./nginx/snippets/csp.conf:/etc/nginx/snippets/csp.conf
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - frontend-network
+      - backend-network
+    restart: always
+
+volumes:
+  mongodb_master_data:
+    driver: local
+
+networks:
+  frontend-network:
+    driver: bridge
+  backend-network:
+    driver: bridge

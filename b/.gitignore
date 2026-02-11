@@ -1,0 +1,50 @@
+HELP.md
+
+# Build output
+target/
+build/
+!**/src/main/**/target/
+!**/src/test/**/target/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Maven
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/
+
+# STS (Spring Tool Suite)
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
+
+### Logs ###
+logs/
+*.log
+
+### Environment configs (local only) ###
+application.properties
+application-*.properties
+
+### OS junk ###
+.DS_Store
+Thumbs.db

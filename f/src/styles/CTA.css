@@ -1,0 +1,206 @@
+/* Gradient text */
+.gradient-text {
+    background: linear-gradient(90deg, #fcd34d, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+/* Frosted glass effect */
+.frosted-card {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.frosted-card:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Input styling */
+.frosted-input {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: white !important;
+}
+
+.frosted-input input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.frosted-input input {
+    color: white !important;
+}
+
+.frosted-input fieldset {
+    border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.frosted-input:hover fieldset {
+    border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Background circles */
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    animation: pulse 6s infinite alternate;
+    filter: blur(1px);
+}
+
+.circle-yellow {
+    top: 40px;
+    left: 40px;
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #fcd34d, #f59e0b);
+}
+
+.circle-pink {
+    bottom: 100px;
+    right: 100px;
+    width: 180px;
+    height: 180px;
+    background: linear-gradient(135deg, #f472b6, #ec4899);
+}
+
+.circle-green {
+    top: 50%;
+    left: 25%;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #4ade80, #22c55e);
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(1);
+        opacity: 0.1;
+    }
+
+    to {
+        transform: scale(1.1);
+        opacity: 0.2;
+    }
+}
+
+/* Benefits section */
+.benefit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    padding: 8px 0;
+}
+
+.dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.dot.green {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+.dot.blue {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.dot.purple {
+    background: linear-gradient(135deg, #a855f7, #9333ea);
+}
+
+.dot.orange {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+/* Contact Items */
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 4px 0;
+}
+
+.icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.icon-box.blue {
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+}
+
+.icon-box.green {
+    background: linear-gradient(135deg, #22c55e, #059669);
+}
+
+.icon-box.purple {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+/* Why Choose Us */
+.why-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    padding: 4px 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .circle {
+        opacity: 0.1;
+    }
+
+    .circle-yellow {
+        width: 80px;
+        height: 80px;
+    }
+
+    .circle-pink {
+        width: 120px;
+        height: 120px;
+    }
+
+    .circle-green {
+        width: 60px;
+        height: 60px;
+    }
+
+    .benefit,
+    .why-item {
+        gap: 8px;
+    }
+
+    .contact-item {
+        gap: 12px;
+    }
+
+    .icon-box {
+        width: 40px;
+        height: 40px;
+    }
+}

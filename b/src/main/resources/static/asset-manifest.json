@@ -1,0 +1,23 @@
+{
+  "files": {
+    "main.css": "/static/css/main.c09f89b7.css",
+    "main.js": "/static/js/main.7c5d67f7.js",
+    "static/js/38.e9bb2ba5.chunk.js": "/static/js/38.e9bb2ba5.chunk.js",
+    "static/js/213.bf3c1a60.chunk.js": "/static/js/213.bf3c1a60.chunk.js",
+    "static/js/455.3f478a93.chunk.js": "/static/js/455.3f478a93.chunk.js",
+    "static/js/453.3023848b.chunk.js": "/static/js/453.3023848b.chunk.js",
+    "static/media/india_flag.png": "/static/media/india_flag.f90d9222ad816550906f.png",
+    "static/media/emblem.png": "/static/media/emblem.ec29ccf391e8e3df8e86.png",
+    "index.html": "/index.html",
+    "main.c09f89b7.css.map": "/static/css/main.c09f89b7.css.map",
+    "main.7c5d67f7.js.map": "/static/js/main.7c5d67f7.js.map",
+    "38.e9bb2ba5.chunk.js.map": "/static/js/38.e9bb2ba5.chunk.js.map",
+    "213.bf3c1a60.chunk.js.map": "/static/js/213.bf3c1a60.chunk.js.map",
+    "455.3f478a93.chunk.js.map": "/static/js/455.3f478a93.chunk.js.map",
+    "453.3023848b.chunk.js.map": "/static/js/453.3023848b.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.c09f89b7.css",
+    "static/js/main.7c5d67f7.js"
+  ]
+}
